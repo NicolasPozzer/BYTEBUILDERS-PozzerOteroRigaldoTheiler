@@ -1,12 +1,13 @@
-package org.example.bytebuilderspozzeroterigaldotheiler.Presentacion.Incidente;
+package org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.Incidente;
 
 import java.time.LocalDateTime;
 
-import org.example.bytebuilderspozzeroterigaldotheiler.entidades.CategoriaIncidente;
-import org.example.bytebuilderspozzeroterigaldotheiler.entidades.EstadoIncidente;
-import org.example.bytebuilderspozzeroterigaldotheiler.entidades.PrioridadIncidente;
+import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.CategoriaIncidente;
+import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.EstadoIncidente;
+import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.PrioridadIncidente;
+import org.springframework.hateoas.RepresentationModel;
 
-public class IncidenteResponseDTO {
+public class IncidenteResponseDTO extends RepresentationModel<IncidenteResponseDTO> {
 
 	private Long id;
 

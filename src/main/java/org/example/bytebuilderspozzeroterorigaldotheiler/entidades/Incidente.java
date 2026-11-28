@@ -1,4 +1,4 @@
-package org.example.bytebuilderspozzeroterigaldotheiler.entidades;
+package org.example.bytebuilderspozzeroterorigaldotheiler.entidades;
 
 import java.time.LocalDateTime;
 

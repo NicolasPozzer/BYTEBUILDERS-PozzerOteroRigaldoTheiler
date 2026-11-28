@@ -1,4 +1,4 @@
-package org.example.bytebuilderspozzeroterigaldotheiler.entidades;
+package org.example.bytebuilderspozzeroterorigaldotheiler.entidades;
 
 import java.time.LocalDateTime;
 
@@ -35,4 +35,43 @@ public class HistorialEstadoIncidente {
 	@Column(nullable = false)
 	private LocalDateTime fechaHora;
 
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public Incidente getIncidente() {
+		return incidente;
+	}
+
+	public void setIncidente(Incidente incidente) {
+		this.incidente = incidente;
+	}
+
+	public EstadoIncidente getEstadoAnterior() {
+		return estadoAnterior;
+	}
+
+	public void setEstadoAnterior(EstadoIncidente estadoAnterior) {
+		this.estadoAnterior = estadoAnterior;
+	}
+
+	public EstadoIncidente getEstadoNuevo() {
+		return estadoNuevo;
+	}
+
+	public void setEstadoNuevo(EstadoIncidente estadoNuevo) {
+		this.estadoNuevo = estadoNuevo;
+	}
+
+	public LocalDateTime getFechaHora() {
+		return fechaHora;
+	}
+
+	public void setFechaHora(LocalDateTime fechaHora) {
+		this.fechaHora = fechaHora;
+	}
 }

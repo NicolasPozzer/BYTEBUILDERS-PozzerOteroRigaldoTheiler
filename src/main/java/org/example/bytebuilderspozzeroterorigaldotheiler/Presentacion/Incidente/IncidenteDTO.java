@@ -1,7 +1,7 @@
-package org.example.bytebuilderspozzeroterigaldotheiler.Presentacion.Incidente;
+package org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.Incidente;
 
-import org.example.bytebuilderspozzeroterigaldotheiler.entidades.CategoriaIncidente;
-import org.example.bytebuilderspozzeroterigaldotheiler.entidades.PrioridadIncidente;
+import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.CategoriaIncidente;
+import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.PrioridadIncidente;
 
 public class IncidenteDTO {
 
