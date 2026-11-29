@@ -113,6 +113,15 @@ public class FacturaDTO {
 	public void setTipoFacturacion(String tipoFacturacion) {
 		this.tipoFacturacion = tipoFacturacion;
 	}
+	
+
+	public String getEstado() {
+		return estado;
+	}
+
+	public void setEstado(String estado) {
+		this.estado = estado;
+	}
 
 	public Factura toPojo() {
 		Factura pojo = new Factura();

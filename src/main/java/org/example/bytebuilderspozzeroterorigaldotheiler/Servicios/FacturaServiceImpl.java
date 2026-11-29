@@ -45,7 +45,7 @@ public class FacturaServiceImpl implements FacturaService {
 
 	@Override
 	public List<Factura> filtrar(String estado, Long numeroContrato, YearMonth periodo, String tipo) throws Exception {
-		return facturaRepo.findAll().stream()
+		return facturaRepo.findByEliminadoFalse().stream()
 				.filter(f -> estado == null || f.getEstadoEfectivo().equalsIgnoreCase(estado))
 				.filter(f -> numeroContrato == null || f.getContrato().getNumero().equals(numeroContrato))
 				.filter(f -> periodo == null || YearMonth.from(f.getPeriodo()).equals(periodo))
@@ -67,25 +67,25 @@ public class FacturaServiceImpl implements FacturaService {
 
 		// Cuando se crea, se define como false para gestionar eliminacion lógica
 		pojo.setEliminado(false);
-
 		// Una factura generada comienza como pendiente.
 		pojo.setEstado("Pendiente");
 
 		// Validaciones de valores en blanco
 		// Si no se pasan datos. La fecha de emision es la de hoy.
-		if (pojo.getFechaEmision() == null || pojo.getFechaEmision().equals("")) {
+		if (pojo.getFechaEmision() == null) {
 			pojo.setFechaEmision(LocalDate.now());
+		}
+
+		// Si no se pasan datos, la fecha de vencimiento se define según el
+		// contrato.Emision contrato + meses de vifencia.
+		if (pojo.getFechaVencimiento() == null) {
+			int diaContrato = contrato.getFecha().getDayOfMonth();
+			int dia = Math.min(diaContrato, periodo.lengthOfMonth()); // si no existe, último día del mes
+			pojo.setFechaVencimiento(periodo.atDay(dia));
 		}
 
 		if (pojo.getFechaEmision().isAfter(pojo.getFechaVencimiento()))
 			throw new Excepcion("fechaEmision", "La fecha de emisión no puede ser posterior al vencimiento.", 400);
-
-		// Si no se pasan datos, la fecha de vencimiento se define según el
-		// contrato.Emision contrato + meses de vifencia.
-		if (pojo.getFechaVencimiento() == null || pojo.getFechaVencimiento().equals("")) {
-			pojo.setFechaVencimiento(
-					pojo.getContrato().getFecha().plusMonths(pojo.getContrato().getMesesVigencia()).minusDays(1));
-		}
 
 		// Si no se pasan datos. El importe es el mismo que el del contrato.
 		if (pojo.getImporte() == null) {
@@ -117,9 +117,34 @@ public class FacturaServiceImpl implements FacturaService {
 
 	@Override
 	@Transactional(rollbackFor = Excepcion.class)
-	public Factura patch(FacturaDTO dto, Long id) throws Excepcion {
-		Factura factura = new Factura();
-		return factura;
+	public Factura patch(Long id) throws Excepcion {
+		Factura factura = facturaRepo.findById(id).orElseThrow(() -> new Excepcion("id", "La factura no existe.", 404));
+
+		if ("Pagada".equalsIgnoreCase(factura.getEstado()))
+			throw new Excepcion("estado", "Una factura pagada no puede anularse.", 409);
+
+		if ("Anulada".equalsIgnoreCase(factura.getEstado()))
+			throw new Excepcion("estado", "La factura ya está anulada.", 409);
+
+		// En la base solo queda "Pendiente" (vencida o no), y ambas se pueden anular
+		factura.setEstado("Anulada");
+		return facturaRepo.save(factura);
+	}
+
+	@Override
+	@Transactional(rollbackFor = Excepcion.class)
+	public Factura marcarPagada(Long id) throws Excepcion {
+		Factura factura = facturaRepo.findById(id)
+				.orElseThrow(() -> new Excepcion("factura", "La factura no existe.", 404));
+
+		if ("Anulada".equalsIgnoreCase(factura.getEstado()))
+			throw new Excepcion("factura", "No se puede pagar una factura anulada.", 409);
+
+		if ("Pagada".equalsIgnoreCase(factura.getEstado()))
+			throw new Excepcion("factura", "La factura ya está pagada.", 409);
+
+		factura.setEstado("Pagada");
+		return facturaRepo.save(factura);
 	}
 
 	private Factura preparar(FacturaDTO dto) throws Excepcion {

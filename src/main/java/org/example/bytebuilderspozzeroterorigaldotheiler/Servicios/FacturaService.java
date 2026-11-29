@@ -18,11 +18,13 @@ public interface FacturaService {
 	List<Factura> filtrar(String estado, Long numeroContrato, YearMonth periodo, String tipo) throws Exception;
 
 	Optional<Factura> getById(Long idFactura) throws Excepcion;
+	
+	Factura marcarPagada(Long id) throws Excepcion;
 
 	Long insert(FacturaDTO dto) throws Excepcion;
 
 	public void delete(Long id) throws Excepcion;
 
-	Factura patch(FacturaDTO dto, Long id) throws Excepcion;
+	Factura patch(Long id) throws Excepcion;
 
 }

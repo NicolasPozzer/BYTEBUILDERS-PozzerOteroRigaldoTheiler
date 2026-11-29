@@ -45,12 +45,14 @@ public class FacturaRestController {
 	private FacturaService service;
 
 	@GetMapping(produces = { MediaType.APPLICATION_JSON_VALUE })
-	@Operation(summary = "Lista de Facturas, con filtros opcionales")
+	@Operation(summary = "Lista de toda Factura activa, con filtros opcionales")
 	public ResponseEntity<List<FacturaResponseDTO>> getFacturas(@RequestParam(required = false) String estado,
-			@RequestParam(required = false) Integer numeroContrato, @RequestParam(required = false) YearMonth periodo,
-			@RequestParam(required = false) String tipoFacturacion) throws Excepcion {
+			@RequestParam(required = false) Long numeroContrato, @RequestParam(required = false) YearMonth periodo,
+			@RequestParam(required = false) String tipoFacturacion) throws Exception {
 
-		List<Factura> facturas = service.getActivas(); // Ignora las facturas con eliminado=true
+		List<Factura> facturas = service.filtrar(estado, numeroContrato, periodo, tipoFacturacion); // Ignora las
+																									// facturas con
+																									// eliminado=true
 		List<FacturaResponseDTO> facturasDto = new ArrayList<FacturaResponseDTO>();
 
 		for (Factura factura : facturas) {
@@ -74,23 +76,6 @@ public class FacturaRestController {
 			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
 	}
 
-	@GetMapping(value = "/estado/{estado}", produces = { MediaType.APPLICATION_JSON_VALUE })
-	@Operation(summary = "Obtiene todas las facturas a partir de su Estado")
-	@ApiResponses(value = { @ApiResponse(responseCode = "200", description = "Factura encontrada", content = {
-			@Content(mediaType = "application/json", schema = @Schema(implementation = FacturaResponseDTO.class)) }),
-			@ApiResponse(responseCode = "404", description = "Factura no encontrada", content = { @Content() }) })
-	public ResponseEntity<List<FacturaResponseDTO>> getByEstado(@PathVariable String estado) throws Excepcion {
-
-		List<Factura> facturas = service.getByEstado(estado);
-		List<FacturaResponseDTO> facturasDto = new ArrayList<FacturaResponseDTO>();
-
-		for (Factura factura : facturas) {
-			facturasDto.add(buildResponseBody(factura));
-		}
-
-		return new ResponseEntity<List<FacturaResponseDTO>>(facturasDto, HttpStatus.OK);
-	}
-
 	@PostMapping(consumes = "application/json")
 	@Operation(summary = "Inserta un nuevo registro de facturas")
 	public ResponseEntity<Object> insert(@Valid @RequestBody FacturaDTO dto, BindingResult result) throws Exception {
@@ -104,18 +89,26 @@ public class FacturaRestController {
 	}
 
 	@PatchMapping(value = "/{id}/estado", consumes = "application/json")
-	@Operation(summary = "Cambia el estado de una factura")
-	@ApiResponses(value = { @ApiResponse(responseCode = "200", description = "Estado actualizado"),
-			@ApiResponse(responseCode = "400", description = "Estado inválido o transición no permitida", content = {
-					@Content() }),
-			@ApiResponse(responseCode = "404", description = "Factura no encontrada", content = { @Content() }) })
-	public ResponseEntity<Object> patch(@Valid @RequestBody FacturaDTO dto, BindingResult result,
-			@PathVariable("id") Long id, @RequestParam String estado) throws Excepcion {
+	@Operation(summary = "Anula una factura")
+	@ApiResponses(value = { @ApiResponse(responseCode = "200", description = "Factura anulada"),
+			@ApiResponse(responseCode = "400", description = "Estado inválido", content = { @Content() }),
+			@ApiResponse(responseCode = "404", description = "Factura no encontrada", content = { @Content() }),
+			@ApiResponse(responseCode = "409", description = "La factura no puede anularse", content = {
+					@Content() }) })
+	public ResponseEntity<Object> patch(@PathVariable("id") Long id, @RequestParam String estado, @Valid @RequestBody FacturaDTO dto,
+			BindingResult result) throws Excepcion {
 
-		if (result.hasErrors()) {
+		if (result.hasErrors())
 			return ResponseEntity.badRequest().body(formatearErrores(result));
-		}
-		return ResponseEntity.ok(buildResponseBody(service.patch(dto, id)));
+
+		if ("Pagada".equalsIgnoreCase(estado) || "Vencida".equalsIgnoreCase(estado))
+			throw new Excepcion("estado", "El estado " + estado + " lo gestiona el sistema. "
+					+ "Pagada se establece al registrar un pago y Vencida se calcula por fecha.", 400);
+
+		if (!"Anulada".equalsIgnoreCase(estado))
+			throw new Excepcion("estado", "Estado inválido. Solo se permite Anulada.", 400);
+
+		return ResponseEntity.ok(buildResponseBody(service.patch(id)));
 	}
 
 	@DeleteMapping("/{id}")

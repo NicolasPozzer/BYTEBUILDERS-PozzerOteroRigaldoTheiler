@@ -18,8 +18,7 @@ public class Factura {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@ManyToOne(fetch = FetchType.LAZY, optional = false) // optinal=false hace que no se pueda crear una factura sin
-															// contrato
+	@ManyToOne(fetch = FetchType.LAZY, optional = false) // optinal=false hace que no se pueda crear una factura sin															// contrato
 	@JoinColumn(name = "numero_contrato", nullable = false)
 	private Contrato contrato;
 
