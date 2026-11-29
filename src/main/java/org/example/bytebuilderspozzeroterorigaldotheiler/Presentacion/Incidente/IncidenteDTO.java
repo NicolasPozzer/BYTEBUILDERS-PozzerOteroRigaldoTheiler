@@ -3,16 +3,26 @@ package org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.Incidente
 import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.CategoriaIncidente;
 import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.PrioridadIncidente;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 public class IncidenteDTO {
 
+	@NotNull
+	@Positive
 	private Long contratoId;
 
+	@NotBlank
 	private String titulo;
 
+	@NotBlank
 	private String descripcion;
 
+	@NotNull
 	private CategoriaIncidente categoria;
 
+	@NotNull
 	private PrioridadIncidente prioridad;
 
 	public Long getContratoId() {

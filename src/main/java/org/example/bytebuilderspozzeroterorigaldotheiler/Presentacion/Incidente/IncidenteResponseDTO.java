@@ -7,8 +7,11 @@ import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.EstadoInciden
 import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.PrioridadIncidente;
 import org.springframework.hateoas.RepresentationModel;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 public class IncidenteResponseDTO extends RepresentationModel<IncidenteResponseDTO> {
 
+	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
 	private Long id;
 
 	private Long contratoId;
@@ -19,6 +22,7 @@ public class IncidenteResponseDTO extends RepresentationModel<IncidenteResponseD
 
 	private CategoriaIncidente categoria;
 
+	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
 	private LocalDateTime fechaHoraAlta;
 
 	private PrioridadIncidente prioridad;

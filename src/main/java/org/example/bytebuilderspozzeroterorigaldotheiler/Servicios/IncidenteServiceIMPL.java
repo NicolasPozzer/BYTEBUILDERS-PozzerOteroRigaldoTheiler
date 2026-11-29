@@ -111,13 +111,16 @@ public class IncidenteServiceIMPL implements IncidenteService {
 		if (contratoEncontrado.get().getEliminado() == null || contratoEncontrado.get().getEliminado()) {
 			throw new Excepcion("contrato", "El contrato está eliminado o tiene un estado inválido", 409);
 		}
-
-		LocalDate fechaInicio = contratoEncontrado.get().getFecha().toInstant().atZone(ZoneId.systemDefault())
-				.toLocalDate();
+		
+		if (!"Activo".equalsIgnoreCase(contratoEncontrado.get().getEstado())) {
+		    throw new Excepcion("contrato", "El contrato no está activo", 409);
+		}
 
 		if (contratoEncontrado.get().getFecha() == null) {
 			throw new Excepcion("contrato", "El contrato no tiene una fecha de inicio válida", 409);
 		}
+		
+		LocalDate fechaInicio = contratoEncontrado.get().getFecha();
 
 		if (contratoEncontrado.get().getMesesVigencia() == null || contratoEncontrado.get().getMesesVigencia() <= 0) {
 			throw new Excepcion("contrato", "El contrato no tiene una vigencia válida", 409);

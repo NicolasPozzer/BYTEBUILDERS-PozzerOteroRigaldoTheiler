@@ -4,15 +4,21 @@ import java.time.LocalDateTime;
 
 import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.EstadoIncidente;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 
 public class HistorialEstadoIncidenteResponseDTO {
 
+	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
 	private Long id;
 
+	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
 	private EstadoIncidente estadoAnterior;
 
+	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
 	private EstadoIncidente estadoNuevo;
 
+	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
 	private LocalDateTime fechaHora;
 
 	public Long getId() {

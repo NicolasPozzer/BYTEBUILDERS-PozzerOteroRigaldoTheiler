@@ -27,6 +27,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(name = "Incidentes", description = "Operaciones CRUD sobre incidentes")
 @RestController
 @RequestMapping("/incidentes")
 public class IncidenteRestController {
@@ -34,6 +38,7 @@ public class IncidenteRestController {
 	@Autowired
 	private IncidenteService serviceIncidente;
 
+	@Operation(summary = "Registra un nuevo incidente")
 	@PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<Object> insertar(@RequestBody IncidenteDTO dto) throws Excepcion {
 
@@ -45,6 +50,7 @@ public class IncidenteRestController {
 		return ResponseEntity.created(location).build();
 	}
 
+	@Operation(summary = "Obtiene todos los incidentes, con o sin filtros")
 	@GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<IncidenteResponseDTO>> getIncidentes(@RequestParam(required = false) Long contratoId,
 			@RequestParam(required = false) EstadoIncidente estado,
@@ -60,6 +66,7 @@ public class IncidenteRestController {
 		return ResponseEntity.status(HttpStatus.OK).body(respuesta);
 	}
 
+	@Operation(summary = "Obtiene un incidente por su ID")
 	@GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<IncidenteResponseDTO> getById(@PathVariable Long id) throws Excepcion {
 
@@ -68,6 +75,7 @@ public class IncidenteRestController {
 		return ResponseEntity.status(HttpStatus.OK).body(buildResponseBody(respuesta.get()));
 	}
 
+	@Operation(summary = "Obtiene el historial de estados de un incidente")
 	@GetMapping(value = "/{id}/historial", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<HistorialEstadoIncidenteResponseDTO>> getHistorial(@PathVariable Long id)
 			throws Excepcion {
@@ -77,6 +85,7 @@ public class IncidenteRestController {
 		return ResponseEntity.status(HttpStatus.OK).body(respuesta);
 	}
 
+	@Operation(summary = "Modifica el estado de un incidente")
 	@PatchMapping(value = "/{id}/estado", consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<Void> cambiarEstado(@PathVariable Long id,
 			@RequestBody(required = false) CambiarEstadoIncidenteDTO dto) throws Excepcion {
