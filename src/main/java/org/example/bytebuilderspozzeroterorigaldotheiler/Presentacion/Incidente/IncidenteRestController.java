@@ -4,6 +4,8 @@ import java.net.URI;
 import java.util.List;
 import java.util.Optional;
 
+import org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.contratos.ContratoRestController;
+import org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.informesresolucion.InformeResolucionRestController;
 import org.example.bytebuilderspozzeroterorigaldotheiler.Servicios.IncidenteService;
 import org.example.bytebuilderspozzeroterorigaldotheiler.excepciones.Excepcion;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -69,8 +71,12 @@ public class IncidenteRestController {
 	}
 
 	@PatchMapping(value = "/{id}/estado", consumes = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<Void> cambiarEstado(@PathVariable Long id, @RequestBody CambiarEstadoIncidenteDTO dto)
-			throws Excepcion {
+	public ResponseEntity<Void> cambiarEstado(@PathVariable Long id,
+			@RequestBody(required = false) CambiarEstadoIncidenteDTO dto) throws Excepcion {
+
+		if (dto == null) {
+			throw new Excepcion("estado", "El cuerpo de la solicitud es obligatorio", 400);
+		}
 
 		serviceIncidente.cambiarEstado(id, dto.getEstado());
 
@@ -83,10 +89,16 @@ public class IncidenteRestController {
 
 		dto.add(selfLink);
 
-		// Link contatoLink =              // esperando -> ContratoRestController.java
-		// WebMvcLinkBuilder.linkTo(ContratoRestController.class).slash(dto.getContratoId()).withRel("contrato");
+		Link contratoLink = WebMvcLinkBuilder.linkTo(ContratoRestController.class).slash(dto.getContratoId())
+				.withRel("contrato");
 
-		// dto.add(contatoLink);
+		dto.add(contratoLink);
+
+		Link informesLink = WebMvcLinkBuilder.linkTo(
+				WebMvcLinkBuilder.methodOn(InformeResolucionRestController.class).getInformes(dto.getId(), null))
+				.withRel("informes-resolucion");
+
+		dto.add(informesLink);
 
 		return dto;
 	}

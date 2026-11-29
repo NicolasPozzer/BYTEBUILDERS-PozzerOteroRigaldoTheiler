@@ -1,6 +1,8 @@
 package org.example.bytebuilderspozzeroterorigaldotheiler.Servicios;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -10,6 +12,8 @@ import org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.Incidente.
 import org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.Incidente.IncidenteResponseDTO;
 import org.example.bytebuilderspozzeroterorigaldotheiler.accesoDatos.IHistorialEstadoRepo;
 import org.example.bytebuilderspozzeroterorigaldotheiler.accesoDatos.IIncidenteRepo;
+import org.example.bytebuilderspozzeroterorigaldotheiler.Servicios.ContratoService;
+import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.Contrato;
 import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.EstadoIncidente;
 import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.HistorialEstadoIncidente;
 import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.Incidente;
@@ -26,6 +30,9 @@ public class IncidenteServiceIMPL implements IncidenteService {
 
 	@Autowired
 	private IHistorialEstadoRepo repoHistorialEstado;
+
+	@Autowired
+	private ContratoService serviceContrato;
 
 	public List<IncidenteResponseDTO> getAll() {
 
@@ -85,10 +92,37 @@ public class IncidenteServiceIMPL implements IncidenteService {
 		if (dto == null) {
 			throw new Excepcion("dto", "Los datos del incidente son obligatorios", 400);
 		}
+
 		if (dto.getContratoId() == null) {
-			throw new Excepcion("contrato", "El contrato es obligatorio", 400); // falta verificar que el contrato
-																				// exista, esté activo y vigente
+			throw new Excepcion("contrato", "El contrato es obligatorio", 400);
 		}
+
+		Optional<Contrato> contratoEncontrado = serviceContrato.getById(dto.getContratoId());
+		if (contratoEncontrado.isEmpty()) {
+			throw new Excepcion("contrato", "No se encontró el contrato solicitado", 404);
+		}
+
+		if (contratoEncontrado.get().getEliminado() == null || contratoEncontrado.get().getEliminado()) {
+			throw new Excepcion("contrato", "El contrato está eliminado o tiene un estado inválido", 409);
+		}
+
+		LocalDate fechaInicio = contratoEncontrado.get().getFecha().toInstant().atZone(ZoneId.systemDefault())
+				.toLocalDate();
+
+		if (contratoEncontrado.get().getFecha() == null) {
+			throw new Excepcion("contrato", "El contrato no tiene una fecha de inicio válida", 409);
+		}
+
+		if (contratoEncontrado.get().getMesesVigencia() == null || contratoEncontrado.get().getMesesVigencia() <= 0) {
+			throw new Excepcion("contrato", "El contrato no tiene una vigencia válida", 409);
+		}
+
+		LocalDate fechaVencimiento = fechaInicio.plusMonths(contratoEncontrado.get().getMesesVigencia());
+
+		if (!LocalDate.now().isBefore(fechaVencimiento)) {
+			throw new Excepcion("contrato", "El contrato se encuentra vencido", 409);
+		}
+
 		if (dto.getTitulo() == null || dto.getTitulo().isBlank()) {
 			throw new Excepcion("titulo", "El título es obligatorio", 400);
 		}
