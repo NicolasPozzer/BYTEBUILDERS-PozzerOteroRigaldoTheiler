@@ -4,37 +4,37 @@ import java.time.LocalDate;
 import org.example.bytebuilderspozzeroterigaldotheiler.entidades.Factura;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 public class FacturaDTO {
 
 	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
-	@Positive
 	private Long id;
 
 	@NotNull
-	@Positive
 	private Long numeroContrato;
 
 	@NotBlank
 	private String concepto;
 
-	@NotNull
+	@Schema(description = "Si no se coloca, se usa la fecha de hoy")
 	private LocalDate fechaEmision;
 
-	@NotNull
+	@Schema(description = "Si no se coloca, se define según su contrato")
 	private LocalDate fechaVencimiento;
 
 	@Positive
-	@NotNull
+	@Schema(description = "Si se omite, se usa el importe del contrato")
 	private Double importe;
 
-	@NotEmpty
+	@Schema(defaultValue = "Pendiente")
 	private String estado;
 
+	private String tipoFacturacion;
+
 	@NotNull
+	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
 	private Boolean eliminado;
 
 	public Long getId() {
@@ -101,6 +101,14 @@ public class FacturaDTO {
 		this.eliminado = eliminado;
 	}
 
+	public String getTipoFacturacion() {
+		return tipoFacturacion;
+	}
+
+	public void setTipoFacturacion(String tipoFacturacion) {
+		this.tipoFacturacion = tipoFacturacion;
+	}
+
 	public Factura toPojo() {
 		Factura pojo = new Factura();
 		pojo.setId(id);
@@ -109,6 +117,7 @@ public class FacturaDTO {
 		pojo.setFechaVencimiento(fechaVencimiento);
 		pojo.setImporte(importe);
 		pojo.setEstado(estado);
+		pojo.setTipoFacturacion(tipoFacturacion);
 		pojo.setEliminado(eliminado);
 		return pojo;
 	}

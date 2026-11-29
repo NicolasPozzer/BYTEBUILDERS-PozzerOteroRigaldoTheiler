@@ -15,7 +15,8 @@ public class FacturaResponseDTO extends RepresentationModel<FacturaResponseDTO> 
 	private LocalDate fechaVencimiento;
 	private Double importe;
 	private String estado;
-	private Boolean eliminado = false;
+	private String tipoFacturacion;
+	private Boolean eliminado;
 
 	public FacturaResponseDTO(Factura pojo) {
 		this.id = pojo.getId();
@@ -25,6 +26,7 @@ public class FacturaResponseDTO extends RepresentationModel<FacturaResponseDTO> 
 		this.fechaVencimiento = pojo.getFechaVencimiento();
 		this.importe = pojo.getImporte();
 		this.estado = pojo.getEstado();
+		this.tipoFacturacion = pojo.getTipoFacturacion();
 		this.eliminado = pojo.getEliminado();
 	}
 
@@ -90,6 +92,14 @@ public class FacturaResponseDTO extends RepresentationModel<FacturaResponseDTO> 
 
 	public void setEliminado(Boolean eliminado) {
 		this.eliminado = eliminado;
+	}
+
+	public String getTipoFacturacion() {
+		return tipoFacturacion;
+	}
+
+	public void setTipoFacturacion(String tipoFacturacion) {
+		this.tipoFacturacion = tipoFacturacion;
 	}
 
 	@Schema(hidden = true)

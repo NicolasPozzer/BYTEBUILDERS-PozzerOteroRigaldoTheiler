@@ -1,6 +1,7 @@
 package org.example.bytebuilderspozzeroterigaldotheiler.entidades;
 
 import java.time.LocalDate;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -8,8 +9,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 @Entity
@@ -19,27 +18,31 @@ public class Factura {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@ManyToOne(fetch = FetchType.LAZY, optional = false) //optinal=false hace que no se pueda crear una factura sin contrato
-	@JoinColumn(name = "numero_contrato")
+	@ManyToOne(fetch = FetchType.LAZY, optional = false) // optinal=false hace que no se pueda crear una factura sin
+															// contrato
+	@JoinColumn(name = "numero_contrato", nullable = false)
 	private Contrato contrato;
 
-	@NotEmpty
+	@Column(nullable = false)
 	private String concepto;
 
-	@NotNull
+	@Column(nullable = false)
 	private LocalDate fechaEmision;
 
-	@NotNull
+	@Column(nullable = false)
 	private LocalDate fechaVencimiento;
 
 	@Positive
-	@NotNull
+	@Column(nullable = false)
 	private Double importe;
 
-	@NotEmpty
+	@Column(nullable = false)
 	private String estado;
 
-	@NotNull
+	@Column(nullable = false)
+	private String tipoFacturacion;
+
+	@Column(nullable = false)
 	private Boolean eliminado;
 
 	public Long getId() {
@@ -104,6 +107,14 @@ public class Factura {
 
 	public void setEliminado(Boolean eliminado) {
 		this.eliminado = eliminado;
+	}
+
+	public String getTipoFacturacion() {
+		return tipoFacturacion;
+	}
+
+	public void setTipoFacturacion(String tipoFacturacion) {
+		this.tipoFacturacion = tipoFacturacion;
 	}
 
 }

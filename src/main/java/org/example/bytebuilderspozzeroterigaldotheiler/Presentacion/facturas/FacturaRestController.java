@@ -70,6 +70,23 @@ public class FacturaRestController {
 			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
 	}
 
+	@GetMapping(value = "/estado/{estado}", produces = { MediaType.APPLICATION_JSON_VALUE })
+	@Operation(summary = "Obtiene todas las facturas a partir de su Estado")
+	@ApiResponses(value = { @ApiResponse(responseCode = "200", description = "Factura encontrada", content = {
+			@Content(mediaType = "application/json", schema = @Schema(implementation = FacturaResponseDTO.class)) }),
+			@ApiResponse(responseCode = "404", description = "Factura no encontrada", content = { @Content() }) })
+	public ResponseEntity<List<FacturaResponseDTO>> getByEstado(@PathVariable String estado) throws Excepcion {
+
+		List<Factura> facturas = service.getByEstado(estado);
+		List<FacturaResponseDTO> facturasDto = new ArrayList<FacturaResponseDTO>();
+
+		for (Factura factura : facturas) {
+			facturasDto.add(buildResponseBody(factura));
+		}
+
+		return new ResponseEntity<List<FacturaResponseDTO>>(facturasDto, HttpStatus.OK);
+	}
+
 	@PostMapping(consumes = "application/json")
 	@Operation(summary = "Inserta un nuevo registro de facturas")
 	public ResponseEntity<Object> insert(@Valid @RequestBody FacturaDTO dto, BindingResult result) throws Exception {

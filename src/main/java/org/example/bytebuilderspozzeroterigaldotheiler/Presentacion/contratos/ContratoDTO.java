@@ -7,16 +7,18 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
-
 public class ContratoDTO {
+
 	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
-	@Positive
 	private Long numero;
-	@NotNull
+
+	@Schema(description = "Si no se coloca, se usa la fecha de hoy")
 	private LocalDate fecha;
+
 	@NotNull
 	@Positive
 	private Integer mesesVigencia;
+
 	@Positive
 	private Double importe;
 	@NotNull

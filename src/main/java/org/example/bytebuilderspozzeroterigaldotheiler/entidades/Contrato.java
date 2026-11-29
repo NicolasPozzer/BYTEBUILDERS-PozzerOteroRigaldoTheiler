@@ -1,7 +1,7 @@
 package org.example.bytebuilderspozzeroterigaldotheiler.entidades;
 
 import java.time.LocalDate;
-
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,26 +18,29 @@ public class Contrato {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long numero;
 
+	@Column(nullable = false)
 	private LocalDate fecha;
 
-	@NotNull
 	@Positive
+	@Column(nullable = false)
 	private Integer mesesVigencia;
 
-	@NotNull
 	@Positive
+	@Column(nullable = false)
 	private Double importe;
 
 	@ManyToOne
+	
 	private Persona inquilino;
 	@ManyToOne
+	
 	private Persona propietario;
 
 	@NotBlank
-	private String estado;
+	private String estado = "Activo";
 
 	@NotNull
-	private Boolean eliminado = false;
+	private Boolean eliminado;
 
 	public Long getNumero() {
 		return numero;

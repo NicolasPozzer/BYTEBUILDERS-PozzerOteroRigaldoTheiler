@@ -11,6 +11,8 @@ public interface FacturaService {
 	List<Factura> getActivas();
 
 	List<Factura> getAll();
+	
+	List<Factura> getByEstado(String estado) throws Excepcion;
 
 	Optional<Factura> getById(Long idFactura) throws Excepcion;
 
