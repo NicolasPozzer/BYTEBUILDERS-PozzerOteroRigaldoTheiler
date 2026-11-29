@@ -13,10 +13,12 @@ import org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.Incidente.
 import org.example.bytebuilderspozzeroterorigaldotheiler.accesoDatos.IHistorialEstadoRepo;
 import org.example.bytebuilderspozzeroterorigaldotheiler.accesoDatos.IIncidenteRepo;
 import org.example.bytebuilderspozzeroterorigaldotheiler.Servicios.ContratoService;
+import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.CategoriaIncidente;
 import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.Contrato;
 import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.EstadoIncidente;
 import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.HistorialEstadoIncidente;
 import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.Incidente;
+import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.PrioridadIncidente;
 import org.example.bytebuilderspozzeroterorigaldotheiler.excepciones.Excepcion;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -34,17 +36,19 @@ public class IncidenteServiceIMPL implements IncidenteService {
 	@Autowired
 	private ContratoService serviceContrato;
 
-	public List<IncidenteResponseDTO> getAll() {
+	@Override
+	public List<IncidenteResponseDTO> getAll(Long contratoId, EstadoIncidente estado, CategoriaIncidente categoria,
+			PrioridadIncidente prioridad) {
 
-		List<Incidente> incidentes = repoIncidente.findAll();
+		List<Incidente> incidentes = repoIncidente.filtrar(contratoId, estado, categoria, prioridad);
 
 		List<IncidenteResponseDTO> respuesta = new ArrayList<>();
 
 		for (int i = 0; i < incidentes.size(); i++) {
 
 			Incidente incidenteActual = incidentes.get(i);
-			IncidenteResponseDTO dto = new IncidenteResponseDTO();
 
+			IncidenteResponseDTO dto = new IncidenteResponseDTO();
 			dto.setId(incidenteActual.getId());
 			dto.setContratoId(incidenteActual.getContratoId());
 			dto.setTitulo(incidenteActual.getTitulo());
@@ -60,6 +64,7 @@ public class IncidenteServiceIMPL implements IncidenteService {
 		return respuesta;
 	}
 
+	@Override
 	public Optional<IncidenteResponseDTO> getById(Long id) throws Excepcion {
 
 		Optional<Incidente> incidenteEncontrado = repoIncidente.findById(id);
@@ -86,6 +91,7 @@ public class IncidenteServiceIMPL implements IncidenteService {
 
 	}
 
+	@Override
 	@Transactional(rollbackFor = Excepcion.class)
 	public Long insert(IncidenteDTO dto) throws Excepcion {
 
@@ -163,6 +169,7 @@ public class IncidenteServiceIMPL implements IncidenteService {
 		return incidenteGuardado.getId();
 	}
 
+	@Override
 	@Transactional(rollbackFor = Excepcion.class)
 	public void cambiarEstado(Long id, EstadoIncidente estado) throws Excepcion {
 
@@ -230,6 +237,7 @@ public class IncidenteServiceIMPL implements IncidenteService {
 		}
 	}
 
+	@Override
 	public List<HistorialEstadoIncidenteResponseDTO> getHistorial(Long id) throws Excepcion {
 
 		Optional<Incidente> incidente = repoIncidente.findById(id);

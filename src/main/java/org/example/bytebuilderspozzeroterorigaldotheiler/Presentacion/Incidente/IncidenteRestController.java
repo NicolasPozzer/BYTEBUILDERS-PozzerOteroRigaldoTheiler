@@ -7,6 +7,9 @@ import java.util.Optional;
 import org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.contratos.ContratoRestController;
 import org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.informesresolucion.InformeResolucionRestController;
 import org.example.bytebuilderspozzeroterorigaldotheiler.Servicios.IncidenteService;
+import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.CategoriaIncidente;
+import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.EstadoIncidente;
+import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.PrioridadIncidente;
 import org.example.bytebuilderspozzeroterorigaldotheiler.excepciones.Excepcion;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
@@ -20,6 +23,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -42,9 +46,12 @@ public class IncidenteRestController {
 	}
 
 	@GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<List<IncidenteResponseDTO>> getIncidentes() throws Excepcion {
+	public ResponseEntity<List<IncidenteResponseDTO>> getIncidentes(@RequestParam(required = false) Long contratoId,
+			@RequestParam(required = false) EstadoIncidente estado,
+			@RequestParam(required = false) CategoriaIncidente categoria,
+			@RequestParam(required = false) PrioridadIncidente prioridad) throws Excepcion {
 
-		List<IncidenteResponseDTO> respuesta = serviceIncidente.getAll();
+		List<IncidenteResponseDTO> respuesta = serviceIncidente.getAll(contratoId, estado, categoria, prioridad);
 
 		for (int i = 0; i < respuesta.size(); i++) {
 			buildResponseBody(respuesta.get(i));
