@@ -26,11 +26,8 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/provincias")
-/**
+/*
  * Recurso Provincias
- * 
- * @author dardo
- *
  */
 @Tag(name = "Provincias", description = "Provincias")
 public class ProvinciaRestController {

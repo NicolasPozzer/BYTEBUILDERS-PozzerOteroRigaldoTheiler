@@ -6,9 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Clase que permite gestionar la entidad Provincia en el sistema.
- * @author kuttel
- * @version 1.0
+ * Clase que permite gestionar la entidad Provincia en el sistema
  */
 
 public interface ProvinciaService {

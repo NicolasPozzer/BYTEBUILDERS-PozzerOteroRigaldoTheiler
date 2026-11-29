@@ -32,8 +32,6 @@ import java.util.Optional;
 
 /**
  *  Recurso ciudades
- *  @author dardo
- *
  */
 @RestController
 @RequestMapping("/ciudades") // URL base del recurso
