@@ -3,6 +3,7 @@ package org.example.bytebuilderspozzeroterorigaldotheiler.entidades;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -21,22 +22,28 @@ public class Pago {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne
+    // Una factura solamente puede tener un pago.
+    @OneToOne(optional = false)
     @JoinColumn(
-            name = "factura_id",
-            nullable = false,
-            unique = true
+        name = "factura_id",
+        nullable = false,
+        unique = true
     )
     private Factura factura;
 
+    @Column(nullable = false)
     private LocalDate fechaPago;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private MediosDePago medioPago;
 
+    @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal importePagado;
 
+    @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal interes;
+
 
     public Long getId() {
         return id;

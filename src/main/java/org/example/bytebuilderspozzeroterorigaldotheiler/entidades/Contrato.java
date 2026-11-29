@@ -1,12 +1,12 @@
 package org.example.bytebuilderspozzeroterorigaldotheiler.entidades;
 
-import java.util.Date;
+import java.time.LocalDate;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 @Entity
@@ -16,23 +16,27 @@ public class Contrato {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long numero;
 
-	private Date fecha;
-	
-	@NotNull
+	@Column(nullable = false)
+	private LocalDate fecha;
+
 	@Positive
+	@Column(nullable = false)
 	private Integer mesesVigencia;
-	
-	@NotNull
+
 	@Positive
+	@Column(nullable = false)
 	private Double importe;
 
 	@ManyToOne
 	private Persona inquilino;
 	@ManyToOne
 	private Persona propietario;
-	
-	@NotNull
-	private Boolean eliminado = false;
+
+	@Column(nullable = false)
+	private String estado = "Activo";
+
+	@Column(nullable = false)
+	private Boolean eliminado;
 
 	public Long getNumero() {
 		return numero;
@@ -42,11 +46,11 @@ public class Contrato {
 		this.numero = numero;
 	}
 
-	public Date getFecha() {
+	public LocalDate getFecha() {
 		return fecha;
 	}
 
-	public void setFecha(Date fecha) {
+	public void setFecha(LocalDate fecha) {
 		this.fecha = fecha;
 	}
 
@@ -89,6 +93,13 @@ public class Contrato {
 	public void setEliminado(Boolean eliminado) {
 		this.eliminado = eliminado;
 	}
-	
+
+	public String getEstado() {
+		return estado;
+	}
+
+	public void setEstado(String estado) {
+		this.estado = estado;
+	}
 
 }

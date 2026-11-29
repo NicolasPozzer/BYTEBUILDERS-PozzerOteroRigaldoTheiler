@@ -1,21 +1,19 @@
 package org.example.bytebuilderspozzeroterorigaldotheiler.Servicios;
 
-import org.example.bytebuilderspozzeroterorigaldotheiler.accesoDatos.IContratoRepo;
-import org.example.bytebuilderspozzeroterorigaldotheiler.accesoDatos.IPersonaRepo;
-import org.example.bytebuilderspozzeroterorigaldotheiler.excepciones.Excepcion;
-import org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.contratos.ContratoDTO;
-import jakarta.validation.Validator;
-import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.Contrato;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
+
+import org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.contratos.ContratoDTO;
+import org.example.bytebuilderspozzeroterorigaldotheiler.accesoDatos.IContratoRepo;
+import org.example.bytebuilderspozzeroterorigaldotheiler.accesoDatos.IPersonaRepo;
+import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.Contrato;
+import org.example.bytebuilderspozzeroterorigaldotheiler.excepciones.Excepcion;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 @Service
 public class ContratoServiceImpl implements ContratoService {
     @Autowired private IContratoRepo repo;
-    @Autowired private Validator validator;
     @Autowired private IPersonaRepo personaRepo;
 
     @Override
@@ -24,11 +22,6 @@ public class ContratoServiceImpl implements ContratoService {
     public Optional<Contrato> getById(Long numero) { return repo.findById(numero); }
 
     private Contrato preparar(ContratoDTO dto) throws Excepcion {
-        var errores = validator.validate(dto);
-        if (!errores.isEmpty()) {
-            var error = errores.iterator().next();
-            throw new Excepcion(error.getPropertyPath().toString(), error.getMessage(), 400);
-        }
         Contrato pojo = dto.toPojo();
         pojo.setInquilino(personaRepo.findById(dto.getDniInquilino())
                 .orElseThrow(() -> new Excepcion("dniInquilino", "El inquilino no existe.", 404)));
@@ -37,12 +30,16 @@ public class ContratoServiceImpl implements ContratoService {
         return pojo;
     }
 
+
     @Override
     public Long insert(ContratoDTO dto) throws Excepcion {
         Contrato pojo = preparar(dto);
-        if (repo.existsById(pojo.getNumero()))
-            throw new Excepcion("numero", "Ya existe un registro con ese numero.", 409);
+        pojo.setEliminado(false);
+        pojo.setEstado("Activo");
         return repo.save(pojo).getNumero();
+    }
+    @Override public void save(Contrato contrato) throws Excepcion{
+
     }
 
     @Override
@@ -59,7 +56,6 @@ public class ContratoServiceImpl implements ContratoService {
     public void delete(Long numero) throws Excepcion {
         if (!repo.existsById(numero))
             throw new Excepcion("numero", "No se encuentra el registro que desea eliminar.", 404);
-
         repo.deleteById(numero);
     }
 }
