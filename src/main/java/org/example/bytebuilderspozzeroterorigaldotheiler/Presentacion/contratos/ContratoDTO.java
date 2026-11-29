@@ -1,19 +1,23 @@
 package org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.contratos;
 
-import java.util.Collection;
-import java.util.Date;
+import java.time.LocalDate;
 import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.Contrato;
-import jakarta.validation.constraints.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 public class ContratoDTO {
-	@NotNull
-	@Positive
+
+	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
 	private Long numero;
-	@NotNull
-	private Date fecha;
+
+	@Schema(description = "Si no se coloca, se usa la fecha de hoy")
+	private LocalDate fecha;
+
 	@NotNull
 	@Positive
 	private Integer mesesVigencia;
+
 	@Positive
 	private Double importe;
 	@NotNull
@@ -23,6 +27,12 @@ public class ContratoDTO {
 	@Positive
 	private Long dniPropietario;
 
+	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
+	private Boolean eliminado;
+
+	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
+	private String estado;
+
 	public Long getNumero() {
 		return numero;
 	}
@@ -31,11 +41,11 @@ public class ContratoDTO {
 		this.numero = numero;
 	}
 
-	public Date getFecha() {
+	public LocalDate getFecha() {
 		return fecha;
 	}
 
-	public void setFecha(Date fecha) {
+	public void setFecha(LocalDate fecha) {
 		this.fecha = fecha;
 	}
 
@@ -55,7 +65,6 @@ public class ContratoDTO {
 		this.dniPropietario = dniPropietario;
 	}
 
-
 	public Integer getMesesVigencia() {
 		return mesesVigencia;
 	}
@@ -70,6 +79,22 @@ public class ContratoDTO {
 
 	public void setImporte(Double importe) {
 		this.importe = importe;
+	}
+
+	public Boolean getEliminado() {
+		return eliminado;
+	}
+
+	public void setEliminado(Boolean eliminado) {
+		this.eliminado = eliminado;
+	}
+
+	public String getEstado() {
+		return estado;
+	}
+
+	public void setEstado(String estado) {
+		this.estado = estado;
 	}
 
 	public Contrato toPojo() {

@@ -1,51 +1,36 @@
 package org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.facturas;
 
-import io.swagger.v3.oas.annotations.media.Schema;
+import java.time.LocalDate;
+import java.time.YearMonth;
 import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.Factura;
 import org.springframework.hateoas.Links;
 import org.springframework.hateoas.RepresentationModel;
+import io.swagger.v3.oas.annotations.media.Schema;
 
-import java.time.LocalDate;
-
-public class FacturaResponseDTO
-		extends RepresentationModel<FacturaResponseDTO> {
+public class FacturaResponseDTO extends RepresentationModel<FacturaResponseDTO> {
 
 	private Long id;
-
 	private Long numeroContrato;
-
 	private String concepto;
-
 	private LocalDate fechaEmision;
-
 	private LocalDate fechaVencimiento;
-
 	private Double importe;
-
 	private String estado;
-
+	private String tipoFacturacion;
 	private Boolean eliminado;
+	private String periodo;
 
 	public FacturaResponseDTO(Factura pojo) {
-
 		this.id = pojo.getId();
-
-		this.numeroContrato =
-				pojo.getContrato() != null
-				? pojo.getContrato().getNumero()
-				: null;
-
+		this.numeroContrato = pojo.getContrato().getNumero();
 		this.concepto = pojo.getConcepto();
-
 		this.fechaEmision = pojo.getFechaEmision();
-
 		this.fechaVencimiento = pojo.getFechaVencimiento();
-
 		this.importe = pojo.getImporte();
-
 		this.estado = pojo.getEstado();
-
+		this.tipoFacturacion = pojo.getTipoFacturacion();
 		this.eliminado = pojo.getEliminado();
+		this.periodo = YearMonth.from(pojo.getPeriodo()).toString();
 	}
 
 	public Long getId() {
@@ -84,9 +69,7 @@ public class FacturaResponseDTO
 		return fechaVencimiento;
 	}
 
-	public void setFechaVencimiento(
-			LocalDate fechaVencimiento) {
-
+	public void setFechaVencimiento(LocalDate fechaVencimiento) {
 		this.fechaVencimiento = fechaVencimiento;
 	}
 
@@ -114,9 +97,26 @@ public class FacturaResponseDTO
 		this.eliminado = eliminado;
 	}
 
+	public String getTipoFacturacion() {
+		return tipoFacturacion;
+	}
+
+	public void setTipoFacturacion(String tipoFacturacion) {
+		this.tipoFacturacion = tipoFacturacion;
+	}
+
+	public String getPeriodo() {
+		return periodo;
+	}
+
+	public void setPeriodo(String periodo) {
+		this.periodo = periodo;
+	}
+
 	@Schema(hidden = true)
 	@Override
 	public Links getLinks() {
 		return super.getLinks();
 	}
+
 }

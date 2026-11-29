@@ -1,19 +1,20 @@
 package org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.contratos;
 
-import io.swagger.v3.oas.annotations.media.Schema;
+import java.time.LocalDate;
 import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.Contrato;
 import org.springframework.hateoas.Links;
 import org.springframework.hateoas.RepresentationModel;
-
-import java.util.Date;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 public class ContratoResponseDTO extends RepresentationModel<ContratoResponseDTO> {
 	private Long numero;
-	private Date fecha;
+	private LocalDate fecha;
 	private Integer mesesVigencia;
 	private Double importe;
 	private Long dniInquilino;
 	private Long dniPropietario;
+	private Boolean eliminado;
+	private String estado;
 
 	public ContratoResponseDTO(Contrato pojo) {
 		this.numero = pojo.getNumero();
@@ -22,6 +23,8 @@ public class ContratoResponseDTO extends RepresentationModel<ContratoResponseDTO
 		this.importe = pojo.getImporte();
 		this.dniInquilino = pojo.getInquilino().getDni();
 		this.dniPropietario = pojo.getPropietario().getDni();
+		this.eliminado = pojo.getEliminado();
+		this.estado = pojo.getEstado();
 	}
 
 	public Long getNumero() {
@@ -32,11 +35,11 @@ public class ContratoResponseDTO extends RepresentationModel<ContratoResponseDTO
 		this.numero = numero;
 	}
 
-	public Date getFecha() {
+	public LocalDate getFecha() {
 		return fecha;
 	}
 
-	public void setFecha(Date fecha) {
+	public void setFecha(LocalDate fecha) {
 		this.fecha = fecha;
 	}
 
@@ -55,7 +58,6 @@ public class ContratoResponseDTO extends RepresentationModel<ContratoResponseDTO
 	public void setDniPropietario(Long dniPropietario) {
 		this.dniPropietario = dniPropietario;
 	}
-	
 
 	public Integer getMesesVigencia() {
 		return mesesVigencia;
@@ -73,10 +75,22 @@ public class ContratoResponseDTO extends RepresentationModel<ContratoResponseDTO
 		this.importe = importe;
 	}
 
-	// Esto oculta los links en los ejemplos de respuestas que muestra swagger (para
-	// dejar mas limpio el ejemplo).
-	// Pero sí se devuelven los links en la respuesta cuando se ejecuta el servicio
-	// realmente
+	public Boolean getEliminado() {
+		return eliminado;
+	}
+
+	public void setEliminado(Boolean eliminado) {
+		this.eliminado = eliminado;
+	}
+
+	public String getEstado() {
+		return estado;
+	}
+
+	public void setEstado(String estado) {
+		this.estado = estado;
+	}
+
 	@Schema(hidden = true)
 	@Override
 	public Links getLinks() {

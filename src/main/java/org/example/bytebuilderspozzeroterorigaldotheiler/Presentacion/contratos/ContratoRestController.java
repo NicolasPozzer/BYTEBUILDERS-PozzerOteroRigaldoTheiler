@@ -1,23 +1,28 @@
 package org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.contratos;
 
+import java.util.List;
+import java.net.URI;
+import java.util.ArrayList;
+import org.example.bytebuilderspozzeroterorigaldotheiler.Servicios.ContratoService;
+import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.Contrato;
 import org.example.bytebuilderspozzeroterorigaldotheiler.error.ErrorAtributo;
 import org.example.bytebuilderspozzeroterorigaldotheiler.excepciones.Excepcion;
-import org.example.bytebuilderspozzeroterorigaldotheiler.Servicios.ContratoService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
-import org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.personas.PersonaRestController;
-import org.example.bytebuilderspozzeroterorigaldotheiler.entidades.Contrato;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-
-import java.net.URI;
-import java.util.ArrayList;
-import java.util.List;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping(value = "/contratos", produces = "application/json")
@@ -73,9 +78,11 @@ public class ContratoRestController {
 	private ContratoResponseDTO buildResponseBody(Contrato pojo) {
 		ContratoResponseDTO dto = new ContratoResponseDTO(pojo);
 		dto.add(WebMvcLinkBuilder.linkTo(ContratoRestController.class).slash(pojo.getNumero()).withSelfRel());
-		dto.add(WebMvcLinkBuilder.linkTo(PersonaRestController.class)
+		dto.add(WebMvcLinkBuilder.linkTo(
+				org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.personas.PersonaRestController.class)
 				.slash(pojo.getInquilino().getDni()).withRel("inquilino"));
-		dto.add(WebMvcLinkBuilder.linkTo(PersonaRestController.class)
+		dto.add(WebMvcLinkBuilder.linkTo(
+				org.example.bytebuilderspozzeroterorigaldotheiler.Presentacion.personas.PersonaRestController.class)
 				.slash(pojo.getPropietario().getDni()).withRel("propietario"));
 		return dto;
 	}
