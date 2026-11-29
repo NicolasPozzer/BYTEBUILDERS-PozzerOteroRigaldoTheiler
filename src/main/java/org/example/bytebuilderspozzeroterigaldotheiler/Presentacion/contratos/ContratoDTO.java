@@ -28,9 +28,11 @@ public class ContratoDTO {
 	@Positive
 	private Long dniPropietario;
 
-	@NotNull
+
+	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
 	private Boolean eliminado;
-	@NotBlank
+
+	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
 	private String estado;
 
 	public Long getNumero() {
@@ -103,8 +105,6 @@ public class ContratoDTO {
 		pojo.setFecha(fecha);
 		pojo.setMesesVigencia(mesesVigencia);
 		pojo.setImporte(importe);
-		pojo.setEliminado(eliminado);
-		pojo.setEstado(estado);
 		return pojo;
 	}
 }

@@ -1,5 +1,6 @@
 package org.example.bytebuilderspozzeroterigaldotheiler.Servicios;
 
+import java.time.YearMonth;
 import java.util.List;
 import java.util.Optional;
 import org.example.bytebuilderspozzeroterigaldotheiler.Presentacion.facturas.FacturaDTO;
@@ -11,8 +12,10 @@ public interface FacturaService {
 	List<Factura> getActivas();
 
 	List<Factura> getAll();
-	
+
 	List<Factura> getByEstado(String estado) throws Excepcion;
+
+	List<Factura> filtrar(String estado, Long numeroContrato, YearMonth periodo, String tipo) throws Exception;
 
 	Optional<Factura> getById(Long idFactura) throws Excepcion;
 
@@ -20,6 +23,6 @@ public interface FacturaService {
 
 	public void delete(Long id) throws Excepcion;
 
-	Factura update(FacturaDTO dto, Long id) throws Excepcion;
+	Factura patch(FacturaDTO dto, Long id) throws Excepcion;
 
 }

@@ -32,9 +32,9 @@ public class ContratoServiceImpl implements ContratoService {
 
     @Override
     public Long insert(ContratoDTO dto) throws Excepcion {
-    	dto.setEstado("Activo");
-    	dto.setEliminado(false);
         Contrato pojo = preparar(dto);
+        pojo.setEliminado(false);
+        pojo.setEstado("Activo");
         return repo.save(pojo).getNumero();
     }
     @Override public void save(Contrato contrato) throws Excepcion{

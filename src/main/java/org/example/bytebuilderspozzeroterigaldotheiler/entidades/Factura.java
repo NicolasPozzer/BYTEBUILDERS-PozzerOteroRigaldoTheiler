@@ -1,6 +1,7 @@
 package org.example.bytebuilderspozzeroterigaldotheiler.entidades;
 
 import java.time.LocalDate;
+import java.time.YearMonth;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -23,8 +24,10 @@ public class Factura {
 	@JoinColumn(name = "numero_contrato", nullable = false)
 	private Contrato contrato;
 
-	@Column(nullable = false)
 	private String concepto;
+
+	@Column(nullable = false)
+	private LocalDate periodo;
 
 	@Column(nullable = false)
 	private LocalDate fechaEmision;
@@ -44,6 +47,13 @@ public class Factura {
 
 	@Column(nullable = false)
 	private Boolean eliminado;
+
+	public String getEstadoEfectivo() {
+		if ("Pendiente".equals(estado) && LocalDate.now().isAfter(fechaVencimiento)) {
+			return "Vencida";
+		}
+		return estado;
+	}
 
 	public Long getId() {
 		return id;
@@ -115,6 +125,14 @@ public class Factura {
 
 	public void setTipoFacturacion(String tipoFacturacion) {
 		this.tipoFacturacion = tipoFacturacion;
+	}
+
+	public LocalDate getPeriodo() {
+		return periodo;
+	}
+
+	public void setPeriodo(LocalDate periodo) {
+		this.periodo = periodo;
 	}
 
 }

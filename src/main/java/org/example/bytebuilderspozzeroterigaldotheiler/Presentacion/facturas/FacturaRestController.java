@@ -1,10 +1,10 @@
 package org.example.bytebuilderspozzeroterigaldotheiler.Presentacion.facturas;
 
 import java.net.URI;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-
 import org.example.bytebuilderspozzeroterigaldotheiler.Presentacion.contratos.ContratoRestController;
 import org.example.bytebuilderspozzeroterigaldotheiler.Servicios.FacturaService;
 import org.example.bytebuilderspozzeroterigaldotheiler.entidades.Factura;
@@ -19,11 +19,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import io.swagger.v3.oas.annotations.Operation;
@@ -43,8 +44,10 @@ public class FacturaRestController {
 	private FacturaService service;
 
 	@GetMapping(produces = { MediaType.APPLICATION_JSON_VALUE })
-	@Operation(summary = "Obtiene todas las facturas registradas")
-	public ResponseEntity<List<FacturaResponseDTO>> getFacturas() throws Excepcion {
+	@Operation(summary = "Lista de Facturas, con filtros opcionales")
+	public ResponseEntity<List<FacturaResponseDTO>> getFacturas(@RequestParam(required = false) String estado,
+			@RequestParam(required = false) Integer numeroContrato, @RequestParam(required = false) YearMonth periodo,
+			@RequestParam(required = false) String tipoFacturacion) throws Excepcion {
 
 		List<Factura> facturas = service.getActivas(); // Ignora las facturas con eliminado=true
 		List<FacturaResponseDTO> facturasDto = new ArrayList<FacturaResponseDTO>();
@@ -99,14 +102,19 @@ public class FacturaRestController {
 
 	}
 
-	@PutMapping(value = "/{id}", consumes = "aplication/json")
-	@Operation(summary = "Actualiza un registro de facturas")
-	public ResponseEntity<Object> update(@Valid @RequestBody FacturaDTO dto, BindingResult result,
-			@PathVariable("id") Long id) throws Excepcion {
+	@PatchMapping(value = "/{id}/estado", consumes = "application/json")
+	@Operation(summary = "Cambia el estado de una factura")
+	@ApiResponses(value = { @ApiResponse(responseCode = "200", description = "Estado actualizado"),
+			@ApiResponse(responseCode = "400", description = "Estado inválido o transición no permitida", content = {
+					@Content() }),
+			@ApiResponse(responseCode = "404", description = "Factura no encontrada", content = { @Content() }) })
+	public ResponseEntity<Object> patch(@Valid @RequestBody FacturaDTO dto, BindingResult result,
+			@PathVariable("id") Long id, @RequestParam String estado) throws Excepcion {
+
 		if (result.hasErrors()) {
 			return ResponseEntity.badRequest().body(formatearErrores(result));
 		}
-		return ResponseEntity.ok(buildResponseBody(service.update(dto, id)));
+		return ResponseEntity.ok(buildResponseBody(service.patch(dto, id)));
 	}
 
 	@DeleteMapping("/{id}")

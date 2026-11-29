@@ -1,10 +1,13 @@
 package org.example.bytebuilderspozzeroterigaldotheiler.Presentacion.facturas;
 
 import java.time.LocalDate;
+import java.time.YearMonth;
 import org.example.bytebuilderspozzeroterigaldotheiler.entidades.Factura;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 
 public class FacturaDTO {
@@ -12,12 +15,16 @@ public class FacturaDTO {
 	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
 	private Long id;
 
-	@NotNull
+	@NotNull(message = "El numero de contrato es obligatorio")
 	private Long numeroContrato;
 
 	@NotBlank
 	private String concepto;
-
+	
+	@NotBlank(message = "El período es obligatorio")
+	@Pattern(regexp = "\\d{4}-(0[1-9]|1[0-2])", message = "El período debe tener formato AAAA-MM")
+	private String periodo;
+	
 	@Schema(description = "Si no se coloca, se usa la fecha de hoy")
 	private LocalDate fechaEmision;
 
@@ -28,12 +35,11 @@ public class FacturaDTO {
 	@Schema(description = "Si se omite, se usa el importe del contrato")
 	private Double importe;
 
-	@Schema(defaultValue = "Pendiente")
+	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
 	private String estado;
 
 	private String tipoFacturacion;
 
-	@NotNull
 	@Schema(accessMode = Schema.AccessMode.READ_ONLY)
 	private Boolean eliminado;
 
@@ -85,13 +91,6 @@ public class FacturaDTO {
 		this.importe = importe;
 	}
 
-	public String getEstado() {
-		return estado;
-	}
-
-	public void setEstado(String estado) {
-		this.estado = estado;
-	}
 
 	public Boolean getEliminado() {
 		return eliminado;
@@ -99,6 +98,15 @@ public class FacturaDTO {
 
 	public void setEliminado(Boolean eliminado) {
 		this.eliminado = eliminado;
+	}
+
+	
+	public String getPeriodo() {
+		return periodo;
+	}
+
+	public void setPeriodo(String periodo) {
+		this.periodo = periodo;
 	}
 
 	public String getTipoFacturacion() {
@@ -111,15 +119,13 @@ public class FacturaDTO {
 
 	public Factura toPojo() {
 		Factura pojo = new Factura();
-		pojo.setId(id);
 		pojo.setConcepto(concepto);
 		pojo.setFechaEmision(fechaEmision);
 		pojo.setFechaVencimiento(fechaVencimiento);
 		pojo.setImporte(importe);
-		pojo.setEstado(estado);
-		pojo.setTipoFacturacion(tipoFacturacion);
-		pojo.setEliminado(eliminado);
-		return pojo;
+		if (periodo != null)
+	        pojo.setPeriodo(YearMonth.parse(periodo).atDay(1)); // String -> LocalDate
+	    return pojo;
 	}
 
 }

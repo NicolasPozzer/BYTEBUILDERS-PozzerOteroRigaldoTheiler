@@ -1,6 +1,7 @@
 package org.example.bytebuilderspozzeroterigaldotheiler.Presentacion.facturas;
 
 import java.time.LocalDate;
+import java.time.YearMonth;
 import org.example.bytebuilderspozzeroterigaldotheiler.entidades.Factura;
 import org.springframework.hateoas.Links;
 import org.springframework.hateoas.RepresentationModel;
@@ -17,6 +18,7 @@ public class FacturaResponseDTO extends RepresentationModel<FacturaResponseDTO> 
 	private String estado;
 	private String tipoFacturacion;
 	private Boolean eliminado;
+	private String periodo;
 
 	public FacturaResponseDTO(Factura pojo) {
 		this.id = pojo.getId();
@@ -28,6 +30,7 @@ public class FacturaResponseDTO extends RepresentationModel<FacturaResponseDTO> 
 		this.estado = pojo.getEstado();
 		this.tipoFacturacion = pojo.getTipoFacturacion();
 		this.eliminado = pojo.getEliminado();
+		this.periodo = YearMonth.from(pojo.getPeriodo()).toString();
 	}
 
 	public Long getId() {
@@ -100,6 +103,14 @@ public class FacturaResponseDTO extends RepresentationModel<FacturaResponseDTO> 
 
 	public void setTipoFacturacion(String tipoFacturacion) {
 		this.tipoFacturacion = tipoFacturacion;
+	}
+	
+	public String getPeriodo() {
+		return periodo;
+	}
+
+	public void setPeriodo(String periodo) {
+		this.periodo = periodo;
 	}
 
 	@Schema(hidden = true)

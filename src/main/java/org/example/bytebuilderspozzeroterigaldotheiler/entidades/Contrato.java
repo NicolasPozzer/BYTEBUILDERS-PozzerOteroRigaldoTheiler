@@ -30,16 +30,14 @@ public class Contrato {
 	private Double importe;
 
 	@ManyToOne
-	
 	private Persona inquilino;
 	@ManyToOne
-	
 	private Persona propietario;
 
-	@NotBlank
+	@Column(nullable = false)
 	private String estado = "Activo";
 
-	@NotNull
+	@Column(nullable = false)
 	private Boolean eliminado;
 
 	public Long getNumero() {
