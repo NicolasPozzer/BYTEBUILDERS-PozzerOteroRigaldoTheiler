@@ -8,7 +8,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  *   Theiler, Matias Hipolito
  *   Rigaldo, Bruno
  *   Otero, José Ignacio
- *
 */
 
 @SpringBootApplication
